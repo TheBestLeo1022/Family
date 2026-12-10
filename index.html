@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的月度收支表</title>
+
+    <title>月度收入支出展示表</title>
 
     <style>
         * {
@@ -14,7 +15,7 @@
             margin: 0;
             padding: 30px 16px;
             font-family: Arial, "Microsoft YaHei", sans-serif;
-            line-height: 1.6;
+            line-height: 1.7;
             color: #263244;
             background-color: #f4f7fb;
         }
@@ -28,7 +29,12 @@
             margin-bottom: 8px;
         }
 
-        section {
+        .notice {
+            margin-top: 0;
+            color: #64748b;
+        }
+
+        .month-card {
             margin-top: 24px;
             padding: 24px;
             background-color: white;
@@ -36,34 +42,23 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
         }
 
-        .notice {
-            color: #5b6472;
-        }
-
-        .filter {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-        }
-
         .summary {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-            margin-top: 20px;
+            margin-bottom: 24px;
         }
 
         .summary-item {
-            padding: 18px;
+            padding: 16px;
             background-color: #f8fafc;
-            border-radius: 10px;
+            border-radius: 8px;
         }
 
         .summary-item strong {
             display: block;
-            margin-top: 6px;
-            font-size: 24px;
+            margin-top: 5px;
+            font-size: 22px;
         }
 
         .income {
@@ -74,67 +69,6 @@
             color: #dc2626;
         }
 
-        form {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        input,
-        select,
-        button {
-            font: inherit;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            background-color: white;
-        }
-
-        button {
-            padding: 10px 16px;
-            border: none;
-            border-radius: 7px;
-            color: white;
-            background-color: #4f46e5;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: #3730a3;
-        }
-
-        .secondary-button {
-            color: #263244;
-            background-color: #e2e8f0;
-        }
-
-        .secondary-button:hover {
-            background-color: #cbd5e1;
-        }
-
-        .delete-button {
-            padding: 6px 10px;
-            background-color: #dc2626;
-        }
-
-        .delete-button:hover {
-            background-color: #b91c1c;
-        }
-
-        .submit-button {
-            align-self: end;
-        }
-
         .table-container {
             overflow-x: auto;
         }
@@ -142,7 +76,12 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            white-space: nowrap;
+        }
+
+        caption {
+            margin-bottom: 12px;
+            text-align: left;
+            font-weight: bold;
         }
 
         th,
@@ -150,13 +89,23 @@
             padding: 12px;
             border-bottom: 1px solid #e2e8f0;
             text-align: left;
+            white-space: nowrap;
         }
 
         th {
             background-color: #f1f5f9;
         }
 
-        .empty-message {
+        .amount {
+            text-align: right;
+        }
+
+        tfoot {
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 24px;
             text-align: center;
             color: #64748b;
         }
@@ -166,12 +115,11 @@
                 padding: 16px 10px;
             }
 
-            section {
+            .month-card {
                 padding: 18px;
             }
 
-            .summary,
-            form {
+            .summary {
                 grid-template-columns: 1fr;
             }
         }
@@ -180,399 +128,111 @@
 
 <body>
     <main>
-        <h1>我的月度收支表</h1>
+        <h1>月度收入支出展示表</h1>
 
         <p class="notice">
-            记录只保存在当前浏览器中，不会自动同步到其他设备。
-            请定期导出 CSV 文件备份。
+            以下金额仅为演示数据，发布前请替换成你希望公开的内容。
         </p>
 
-        <section>
-            <h2>月份与统计</h2>
-
-            <div class="filter">
-                <label for="monthFilter">查看月份：</label>
-                <input type="month" id="monthFilter">
-
-                <button
-                    type="button"
-                    id="exportButton"
-                    class="secondary-button"
-                >
-                    导出全部记录 CSV
-                </button>
-            </div>
+        <!-- 一个 section 展示一个月份 -->
+        <section class="month-card">
+            <h2>2026年1月</h2>
 
             <div class="summary">
                 <div class="summary-item">
-                    本月收入
-                    <strong id="incomeTotal" class="income">¥0.00</strong>
+                    总收入
+                    <strong class="income">¥5,800.00</strong>
                 </div>
 
                 <div class="summary-item">
-                    本月支出
-                    <strong id="expenseTotal" class="expense">¥0.00</strong>
+                    总支出
+                    <strong class="expense">¥2,600.00</strong>
                 </div>
 
                 <div class="summary-item">
                     本月结余
-                    <strong id="balanceTotal">¥0.00</strong>
+                    <strong>¥3,200.00</strong>
                 </div>
             </div>
-        </section>
-
-        <section>
-            <h2>添加一笔记录</h2>
-
-            <form id="recordForm">
-                <div>
-                    <label for="dateInput">日期</label>
-                    <input type="date" id="dateInput" required>
-                </div>
-
-                <div>
-                    <label for="typeInput">类型</label>
-                    <select id="typeInput">
-                        <option value="expense">支出</option>
-                        <option value="income">收入</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="categoryInput">分类</label>
-                    <input
-                        type="text"
-                        id="categoryInput"
-                        placeholder="例如：餐饮、交通、工资"
-                        maxlength="30"
-                        required
-                    >
-                </div>
-
-                <div>
-                    <label for="amountInput">金额（元）</label>
-                    <input
-                        type="number"
-                        id="amountInput"
-                        min="0.01"
-                        step="0.01"
-                        placeholder="例如：36.50"
-                        required
-                    >
-                </div>
-
-                <div>
-                    <label for="noteInput">备注（可选）</label>
-                    <input
-                        type="text"
-                        id="noteInput"
-                        placeholder="例如：午餐"
-                        maxlength="100"
-                    >
-                </div>
-
-                <button type="submit" class="submit-button">
-                    添加记录
-                </button>
-            </form>
-        </section>
-
-        <section>
-            <h2 id="listTitle">收支明细</h2>
 
             <div class="table-container">
                 <table>
+                    <caption>2026年1月收支明细</caption>
+
                     <thead>
                         <tr>
-                            <th>日期</th>
-                            <th>类型</th>
-                            <th>分类</th>
-                            <th>金额</th>
-                            <th>备注</th>
-                            <th>操作</th>
+                            <th scope="col">日期</th>
+                            <th scope="col">类型</th>
+                            <th scope="col">分类</th>
+                            <th scope="col" class="amount">金额</th>
+                            <th scope="col">备注</th>
                         </tr>
                     </thead>
 
-                    <tbody id="recordBody"></tbody>
+                    <tbody>
+                        <tr>
+                            <td>1月1日</td>
+                            <td>支出</td>
+                            <td>房租</td>
+                            <td class="amount expense">−¥1,500.00</td>
+                            <td>示例数据</td>
+                        </tr>
+
+                        <tr>
+                            <td>1月5日</td>
+                            <td>收入</td>
+                            <td>工资</td>
+                            <td class="amount income">＋¥5,000.00</td>
+                            <td>示例数据</td>
+                        </tr>
+
+                        <tr>
+                            <td>1月8日</td>
+                            <td>支出</td>
+                            <td>餐饮</td>
+                            <td class="amount expense">−¥600.00</td>
+                            <td>示例数据</td>
+                        </tr>
+
+                        <tr>
+                            <td>1月12日</td>
+                            <td>支出</td>
+                            <td>交通</td>
+                            <td class="amount expense">−¥200.00</td>
+                            <td>示例数据</td>
+                        </tr>
+
+                        <tr>
+                            <td>1月18日</td>
+                            <td>收入</td>
+                            <td>兼职稿费</td>
+                            <td class="amount income">＋¥800.00</td>
+                            <td>示例数据</td>
+                        </tr>
+
+                        <tr>
+                            <td>1月20日</td>
+                            <td>支出</td>
+                            <td>水电费</td>
+                            <td class="amount expense">−¥300.00</td>
+                            <td>示例数据</td>
+                        </tr>
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">本月结余</td>
+                            <td class="amount">¥3,200.00</td>
+                            <td>收入 − 支出</td>
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
         </section>
+
+        <footer>
+            <p>最后更新：2026年1月31日</p>
+        </footer>
     </main>
-
-    <script>
-        // 浏览器本地存储所使用的名称。
-        const storageKey = "monthly-finance-records-v1";
-
-        const recordForm = document.getElementById("recordForm");
-        const dateInput = document.getElementById("dateInput");
-        const typeInput = document.getElementById("typeInput");
-        const categoryInput = document.getElementById("categoryInput");
-        const amountInput = document.getElementById("amountInput");
-        const noteInput = document.getElementById("noteInput");
-        const monthFilter = document.getElementById("monthFilter");
-        const recordBody = document.getElementById("recordBody");
-        const incomeTotal = document.getElementById("incomeTotal");
-        const expenseTotal = document.getElementById("expenseTotal");
-        const balanceTotal = document.getElementById("balanceTotal");
-        const listTitle = document.getElementById("listTitle");
-        const exportButton = document.getElementById("exportButton");
-
-        // 从 localStorage 读取记录。
-        function loadRecords() {
-            try {
-                const savedData = localStorage.getItem(storageKey);
-                const parsedData = JSON.parse(savedData || "[]");
-
-                return Array.isArray(parsedData) ? parsedData : [];
-            } catch (error) {
-                return [];
-            }
-        }
-
-        let records = loadRecords();
-
-        // 将记录保存到 localStorage。
-        function saveRecords() {
-            localStorage.setItem(storageKey, JSON.stringify(records));
-        }
-
-        // 将数字格式化为人民币金额。
-        function formatMoney(amount) {
-            return new Intl.NumberFormat("zh-CN", {
-                style: "currency",
-                currency: "CNY"
-            }).format(amount);
-        }
-
-        // 根据选择的月份，重新显示统计和表格。
-        function renderRecords() {
-            const selectedMonth = monthFilter.value;
-
-            const monthlyRecords = records.filter(function (record) {
-                return record.date.startsWith(selectedMonth);
-            });
-
-            // 日期较新的记录排在前面。
-            monthlyRecords.sort(function (a, b) {
-                return b.date.localeCompare(a.date);
-            });
-
-            let income = 0;
-            let expense = 0;
-
-            monthlyRecords.forEach(function (record) {
-                if (record.type === "income") {
-                    income += Number(record.amount);
-                } else {
-                    expense += Number(record.amount);
-                }
-            });
-
-            incomeTotal.textContent = formatMoney(income);
-            expenseTotal.textContent = formatMoney(expense);
-            balanceTotal.textContent = formatMoney(income - expense);
-
-            listTitle.textContent =
-                selectedMonth +
-                " 收支明细（共 " +
-                monthlyRecords.length +
-                " 笔）";
-
-            // 清空原来的表格内容。
-            recordBody.replaceChildren();
-
-            if (monthlyRecords.length === 0) {
-                const row = document.createElement("tr");
-                const cell = document.createElement("td");
-
-                cell.colSpan = 6;
-                cell.className = "empty-message";
-                cell.textContent = "这个月还没有记录。";
-
-                row.appendChild(cell);
-                recordBody.appendChild(row);
-                return;
-            }
-
-            monthlyRecords.forEach(function (record) {
-                const row = document.createElement("tr");
-
-                const values = [
-                    record.date,
-                    record.type === "income" ? "收入" : "支出",
-                    record.category,
-                    (record.type === "income" ? "+" : "-") +
-                        formatMoney(record.amount),
-                    record.note || "—"
-                ];
-
-                values.forEach(function (value) {
-                    const cell = document.createElement("td");
-
-                    // 使用 textContent，避免把备注当作 HTML 代码执行。
-                    cell.textContent = value;
-                    row.appendChild(cell);
-                });
-
-                const actionCell = document.createElement("td");
-                const deleteButton = document.createElement("button");
-
-                deleteButton.type = "button";
-                deleteButton.className = "delete-button";
-                deleteButton.textContent = "删除";
-
-                deleteButton.addEventListener("click", function () {
-                    const confirmed = confirm(
-                        "确定删除这条记录吗？删除后无法撤销。"
-                    );
-
-                    if (!confirmed) {
-                        return;
-                    }
-
-                    const previousRecords = [...records];
-
-                    records = records.filter(function (item) {
-                        return item.id !== record.id;
-                    });
-
-                    try {
-                        saveRecords();
-                        renderRecords();
-                    } catch (error) {
-                        records = previousRecords;
-                        alert("删除失败，请检查浏览器存储设置。");
-                    }
-                });
-
-                actionCell.appendChild(deleteButton);
-                row.appendChild(actionCell);
-                recordBody.appendChild(row);
-            });
-        }
-
-        // 提交表单时，添加一条记录。
-        recordForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            const amount = Number(amountInput.value);
-            const category = categoryInput.value.trim();
-
-            if (
-                !dateInput.value ||
-                !category ||
-                !Number.isFinite(amount) ||
-                amount <= 0
-            ) {
-                alert("请填写正确的日期、分类和金额。");
-                return;
-            }
-
-            const newRecord = {
-                id:
-                    Date.now().toString() +
-                    Math.random().toString(16).slice(2),
-                date: dateInput.value,
-                type: typeInput.value,
-                category: category,
-                amount: Math.round(amount * 100) / 100,
-                note: noteInput.value.trim()
-            };
-
-            records.push(newRecord);
-
-            try {
-                saveRecords();
-            } catch (error) {
-                records.pop();
-                alert("保存失败，请检查浏览器是否允许本地存储。");
-                return;
-            }
-
-            // 自动切换到新记录所属的月份。
-            monthFilter.value = newRecord.date.slice(0, 7);
-
-            // 清空分类、金额和备注，但保留刚填写的日期，方便连续记账。
-            categoryInput.value = "";
-            amountInput.value = "";
-            noteInput.value = "";
-            typeInput.value = "expense";
-
-            renderRecords();
-            categoryInput.focus();
-        });
-
-        monthFilter.addEventListener("change", renderRecords);
-
-        // 将所有月份的记录导出为 CSV 文件。
-        exportButton.addEventListener("click", function () {
-            if (records.length === 0) {
-                alert("目前没有可以导出的记录。");
-                return;
-            }
-
-            function csvCell(value) {
-                return '"' +
-                    String(value).replace(/"/g, '""') +
-                    '"';
-            }
-
-            const rows = [
-                ["日期", "类型", "分类", "金额（元）", "备注"]
-            ];
-
-            const sortedRecords = [...records].sort(function (a, b) {
-                return a.date.localeCompare(b.date);
-            });
-
-            sortedRecords.forEach(function (record) {
-                rows.push([
-                    record.date,
-                    record.type === "income" ? "收入" : "支出",
-                    record.category,
-                    record.amount,
-                    record.note || ""
-                ]);
-            });
-
-            // 添加 BOM，减少 Excel 打开中文 CSV 时出现乱码的情况。
-            const csvContent =
-                "\uFEFF" +
-                rows
-                    .map(function (row) {
-                        return row.map(csvCell).join(",");
-                    })
-                    .join("\r\n");
-
-            const blob = new Blob([csvContent], {
-                type: "text/csv;charset=utf-8"
-            });
-
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-
-            link.href = url;
-            link.download = "我的收支记录.csv";
-
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-
-            URL.revokeObjectURL(url);
-        });
-
-        // 设置默认日期和月份。
-        const now = new Date();
-        const localDate = new Date(
-            now.getTime() - now.getTimezoneOffset() * 60000
-        );
-
-        const today = localDate.toISOString().slice(0, 10);
-
-        dateInput.value = today;
-        monthFilter.value = today.slice(0, 7);
-
-        renderRecords();
-    </script>
 </body>
 </html>
