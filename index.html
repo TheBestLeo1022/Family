@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人网页</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            line-height: 1.7;
+            color: #263244;
+            background-color: #f4f7fb;
+        }
+
+        header {
+            padding: 70px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #4f46e5, #0891b2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+
+        header p {
+            margin: 12px 0 0;
+            font-size: 19px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 24px;
+            padding: 28px;
+            background-color: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #4f46e5;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            background-color: #4f46e5;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3730a3;
+        }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            color: white;
+            background-color: #1f2937;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 45px 20px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            header p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>你好，欢迎来到我的网页</h1>
+        <p>这是我通过互联网发布的第一个网站。</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>关于我</h2>
+            <p>
+                我正在从零学习网页制作。
+                这个网页保存在云端，即使我的电脑关机，也依然可以访问。
+            </p>
+        </section>
+
+        <section>
+            <h2>我的兴趣</h2>
+            <ul>
+                <li>阅读</li>
+                <li>音乐</li>
+                <li>旅行</li>
+                <li>学习新知识</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>试一试网页互动</h2>
+            <p>点击下面的按钮，看看会发生什么。</p>
+            <button id="helloButton">向我打招呼</button>
+            <p id="message"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>我的第一个在线网页</p>
+    </footer>
+
+    <script>
+        const button = document.getElementById("helloButton");
+        const message = document.getElementById("message");
+
+        button.addEventListener("click", function () {
+            message.textContent = "你好！感谢你访问我的网页！";
+        });
+    </script>
+</body>
+</html>
